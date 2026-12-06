@@ -1,132 +1,464 @@
-/* Apply basic styling to the entire webpage */
+
+/* ==============================
+   1. Basic Styling
+================================= */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-
-/* Style the webpage body */
 body {
     font-family: Arial, sans-serif;
-    background-color: #f2f4f8;
+    background-color: #212121;
+    color: #ececec;
     display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+button {
+    border: none;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+button:focus-visible {
+    outline: 2px solid #aaaaaa;
+    outline-offset: 3px;
 }
 
 
-/* Main chatbot container */
-.chat-container {
-    width: 450px;
-    height: 600px;
-    background-color: white;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+/* ==============================
+   2. Sidebar
+================================= */
+
+.sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    background-color: #171717;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #292929;
+}
+
+.sidebar.hidden {
+    display: none;
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.sidebar-header h2 {
+    font-size: 21px;
+}
+
+#close-sidebar,
+#toggle-sidebar {
+    font-size: 22px;
+    padding: 8px;
+    border-radius: 8px;
+}
+
+#close-sidebar:hover,
+#toggle-sidebar:hover {
+    background-color: #383838;
+}
+
+
+/* ==============================
+   3. New Chat Button
+================================= */
+
+.new-chat {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #454545;
+    border-radius: 8px;
+    text-align: left;
+    font-size: 15px;
+    margin-bottom: 25px;
+    transition: background-color 0.2s;
+}
+
+.new-chat:hover {
+    background-color: #303030;
+}
+
+
+/* ==============================
+   4. Chat History
+================================= */
+
+.sidebar h4 {
+    color: #aaaaaa;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+#chat-history {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.empty-history {
+    color: #888888;
+    font-size: 13px;
+}
+
+.history-item {
+    display: flex;
+    align-items: center;
+    border-radius: 8px;
+    margin-bottom: 5px;
+}
+
+.history-item:hover,
+.history-item.active {
+    background-color: #303030;
+}
+
+.history-title {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    text-align: left;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.delete-btn {
+    padding: 10px;
+    color: #aaaaaa;
+}
+
+.delete-btn:hover {
+    color: #ff6666;
+}
+
+
+/* ==============================
+   5. Sidebar Footer
+================================= */
+
+.sidebar-footer {
+    border-top: 1px solid #383838;
+    padding-top: 15px;
+    color: #aaaaaa;
+    font-size: 13px;
+}
+
+
+/* ==============================
+   6. Main Content
+================================= */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     overflow: hidden;
 }
 
 
-/* Chatbot header */
-.chat-header {
-    background-color: #2563eb;
-    color: white;
-    padding: 20px;
+/* ==============================
+   7. Header
+================================= */
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 20px;
+    flex-shrink: 0;
+}
+
+.header h3 {
+    font-size: 18px;
+}
+
+
+/* ==============================
+   8. Chat Messages Area
+================================= */
+
+.chat-messages {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 25px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+
+/* ==============================
+   9. Welcome Message
+================================= */
+
+.welcome {
+    margin: auto;
     text-align: center;
 }
 
+.welcome h1 {
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
 
-/* Chatbot heading */
-.chat-header h1 {
-    font-size: 24px;
-    margin-bottom: 5px;
+.welcome p {
+    color: #aaaaaa;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* Hide welcome after sending a message */
+
+.chat-messages:has(.user-message) .welcome {
+    display: none;
 }
 
 
-/* Chatbot subtitle */
-.chat-header p {
-    font-size: 14px;
-}
+/* ==============================
+   10. User Message
+================================= */
 
-
-/* Chat messages area */
-.chat-messages {
-    flex: 1;
-    padding: 20px;
-    overflow-y: auto;
-}
-
-
-/* Bot message */
-.bot-message {
-    background-color: #e5e7eb;
-    padding: 12px;
-    border-radius: 10px;
-    margin-bottom: 12px;
-    max-width: 85%;
-}
-
-
-/* User message */
 .user-message {
-    background-color: #2563eb;
-    color: white;
-    padding: 12px;
-    border-radius: 10px;
-    margin-bottom: 12px;
-    margin-left: auto;
-    max-width: 85%;
+    background-color: #303030;
+    padding: 14px 20px;
+    border-radius: 20px;
+    align-self: flex-end;
+    max-width: 80%;
+    flex-shrink: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
 
-/* Chat input form */
-.chat-input {
+/* ==============================
+   11. AI Response
+================================= */
+
+.bot-message {
+    align-self: flex-start;
+    max-width: 100%;
+    flex-shrink: 0;
+    font-size: 15px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.bot-message::before {
+    content: "Honey AI";
+    display: block;
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+
+/* ==============================
+   12. Input Container
+================================= */
+
+.input-container {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 15px 20px;
+    flex-shrink: 0;
+}
+
+
+/* ==============================
+   13. Chat Form
+================================= */
+
+#chat-form {
     display: flex;
-    padding: 15px;
-    border-top: 1px solid #ddd;
-    gap: 10px;
+    align-items: center;
+    gap: 12px;
+    background-color: #303030;
+    padding: 12px 16px;
+    border: 1px solid #454545;
+    border-radius: 28px;
+}
+
+#chat-form:focus-within {
+    border-color: #777777;
 }
 
 
-/* Message input field */
-.chat-input input {
+/* ==============================
+   14. Input Field
+================================= */
+
+#user-input {
     flex: 1;
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    outline: none;
-    font-size: 14px;
-}
-
-
-/* Send button */
-.chat-input button {
-    padding: 12px 18px;
-    background-color: #2563eb;
-    color: white;
+    min-width: 0;
+    background: transparent;
     border: none;
-    border-radius: 6px;
+    outline: none;
+    color: #ffffff;
+    font-size: 16px;
+    padding: 10px;
+    font-family: inherit;
+}
+
+#user-input::placeholder {
+    color: #aaaaaa;
+}
+
+
+/* ==============================
+   15. Send Button
+================================= */
+
+#send-button {
+    min-width: 40px;
+    height: 40px;
+    padding: 0 12px;
+    flex-shrink: 0;
+    border-radius: 25px;
+    background-color: #ffffff;
+    color: #171717;
+    font-size: 18px;
+    font-weight: bold;
     cursor: pointer;
-    font-size: 14px;
+    transition: background-color 0.2s;
+}
+
+#send-button:hover {
+    background-color: #cccccc;
+}
+
+#send-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
 
-/* Send button hover effect */
-.chat-input button:hover {
-    background-color: #1d4ed8;
+/* ==============================
+   16. Disclaimer
+================================= */
+
+.disclaimer {
+    text-align: center;
+    color: #aaaaaa;
+    font-size: 11px;
+    margin-top: 12px;
+    line-height: 1.5;
 }
 
 
-/* Responsive design for smaller screens */
-@media (max-width: 500px) {
+/* ==============================
+   17. Custom Scrollbar
+================================= */
 
-    .chat-container {
-        width: 100%;
-        height: 100vh;
-        border-radius: 0;
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: #454545;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: #666666;
+}
+
+
+/* ==============================
+   18. Responsive Design
+================================= */
+
+@media (max-width: 600px) {
+
+    .sidebar {
+        width: 130px;
+        padding: 10px;
     }
 
+    .sidebar-header {
+        gap: 5px;
+    }
+
+    .sidebar-header h2 {
+        font-size: 15px;
+    }
+
+    #close-sidebar,
+    #toggle-sidebar {
+        font-size: 18px;
+        padding: 5px;
+    }
+
+    .new-chat {
+        font-size: 12px;
+        padding: 8px;
+    }
+
+    .header {
+        padding: 12px;
+    }
+
+    .welcome h1 {
+        font-size: 22px;
+    }
+
+    .welcome p {
+        font-size: 13px;
+    }
+
+    .chat-messages {
+        padding: 15px;
+    }
+
+    .user-message {
+        max-width: 90%;
+        padding: 12px;
+    }
+
+    .input-container {
+        padding: 10px;
+    }
+
+    #chat-form {
+        padding: 8px;
+        gap: 5px;
+    }
+
+    #user-input {
+        font-size: 14px;
+        padding: 5px;
+    }
+
+    .disclaimer {
+        font-size: 10px;
+    }
 }

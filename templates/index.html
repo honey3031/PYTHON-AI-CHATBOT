@@ -1,67 +1,116 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-    <title>Python AI Chatbot</title>
+    <title>Honey AI</title>
 
-    <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}">
-
+    <link rel="stylesheet"
+          href="{{ url_for('static', path='css/style.css') }}">
 </head>
 
 <body>
 
-    <!-- Main chatbot container -->
-    <div class="chat-container">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
 
-        <!-- Chatbot header -->
-        <div class="chat-header">
+        <div class="sidebar-header">
+            <h2>Honey AI</h2>
 
-            <h1>Python AI Chatbot</h1>
-
-            <p>Your AI Assistant</p>
-
+            <button id="close-sidebar"
+                    aria-label="Close sidebar">✕</button>
         </div>
 
+        <!-- New Chat Button -->
+        <button class="new-chat" id="new-chat">
+            + New chat
+        </button>
 
-        <!-- Chat messages area -->
+        <!-- Chat History -->
+        <h4>Chat history</h4>
+
+        <div id="chat-history">
+            <p class="empty-history">
+                No conversations yet
+            </p>
+        </div>
+
+        <!-- Sidebar Footer -->
+        <div class="sidebar-footer">
+            Powered by Gemini
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="header">
+
+            <button id="toggle-sidebar"
+                    aria-label="Toggle sidebar">☰</button>
+
+            <h3>Honey AI</h3>
+
+        </header>
+
+
+        <!-- Chat Messages -->
         <div class="chat-messages" id="chat-messages">
 
-            <div class="bot-message">
+            <div class="welcome">
 
-                <p>Hello! Welcome to Python AI Chatbot. How can I help you?</p>
+                <h1>How can I help you today?</h1>
+
+                <p>Ask questions, learn and explore.</p>
 
             </div>
 
         </div>
 
 
-        <!-- User input area -->
-        <form class="chat-input" id="chat-form">
+        <!-- Input Area -->
+        <div class="input-container">
 
-            <input
-                type="text"
-                id="user-input"
-                placeholder="Type your message here..."
-                autocomplete="off"
-            >
+            <form id="chat-form">
 
-            <button type="submit" id="send-button">
-                Send
-            </button>
+                <input type="text"
+                       id="user-input"
+                       placeholder="Ask anything..."
+                       aria-label="Your message"
+                       autocomplete="off"
+                       required>
 
-        </form>
+                <button type="submit"
+                        id="send-button"
+                        aria-label="Send message">
+                    ↑
+                </button>
 
-    </div>
+            </form>
+
+            <p class="disclaimer">
+                AI can make mistakes. Verify important information.
+            </p>
+
+        </div>
+
+    </main>
 
 
-    <!-- JavaScript file -->
-    <script src="{{ url_for('static', path='js/script.js') }}" defer></script>
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', path='js/script.js') }}?v=2"
+        defer></script>
 
 </body>
 
 </html>
+
+
